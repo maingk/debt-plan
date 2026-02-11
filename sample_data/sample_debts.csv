@@ -1,0 +1,8 @@
+account_name,account_type,segment_type,balance,interest_rate,is_promotional,promo_expires,post_promo_rate,credit_limit,minimum_payment,fixed_payment,transfer_offer_rate,transfer_offer_months,transfer_offer_fee
+Chase Sapphire,credit_card,purchases,5000,22.99,FALSE,,,10000,100,,,
+Discover It,credit_card,purchases,2000,18.99,FALSE,,,5000,,,0,18,3
+Citi Double Cash,credit_card,purchases,5000,24.99,FALSE,,,15000,,,,
+Citi Double Cash,credit_card,balance_transfer,3000,0,TRUE,2025-07-15,24.99,,,,,
+Capital One,credit_card,purchases,2500,26.49,FALSE,,,8000,70,,3.99,15,4
+Capital One,credit_card,promotional,1000,0,TRUE,2025-05-20,26.49,,,,,
+SoFi Personal Loan,personal_loan,regular,10000,12,FALSE,,,,,,,,

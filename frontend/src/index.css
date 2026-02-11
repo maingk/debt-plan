@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased;
+    background-image:
+      radial-gradient(at 40% 20%, rgba(4, 201, 164, 0.06) 0px, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(255, 107, 53, 0.04) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Tabular numbers for financial data */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better focus styles */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+}
+
+@layer components {
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-slate-100 transition-all duration-300;
+  }
+
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  .card-highlight {
+    @apply bg-gradient-to-br from-primary-50 to-white rounded-2xl shadow-card border-2 border-primary-200;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-display font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 hover:from-primary-500 hover:to-primary-400 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-slate-100 text-slate-700 font-display font-semibold rounded-xl hover:bg-slate-200 transition-all duration-300;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-xl font-sans text-slate-800 placeholder-slate-400 transition-all duration-200 focus:border-primary-400 focus:bg-white focus:ring-4 focus:ring-primary-100;
+  }
+
+  .select {
+    @apply w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-xl font-sans text-slate-800 transition-all duration-200 focus:border-primary-400 focus:bg-white focus:ring-4 focus:ring-primary-100 cursor-pointer appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 48px;
+  }
+
+  /* Label styles */
+  .label {
+    @apply block text-sm font-display font-semibold text-slate-600 mb-2 tracking-wide uppercase;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-display text-xl font-bold text-slate-800 tracking-tight;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-display font-semibold tracking-wide uppercase;
+  }
+
+  .badge-success {
+    @apply bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200;
+  }
+
+  .badge-warning {
+    @apply bg-amber-100 text-amber-700 ring-1 ring-amber-200;
+  }
+
+  .badge-info {
+    @apply bg-primary-100 text-primary-700 ring-1 ring-primary-200;
+  }
+
+  /* Stat display for financial numbers */
+  .stat-value {
+    @apply font-display text-3xl font-bold tracking-tight tabular-nums;
+  }
+
+  .stat-label {
+    @apply text-sm font-medium text-slate-500 uppercase tracking-wider;
+  }
+
+  /* Decorative elements */
+  .accent-line {
+    @apply h-1 w-16 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full;
+  }
+
+  .accent-dot {
+    @apply w-2 h-2 bg-primary-500 rounded-full;
+  }
+
+  /* Animated underline for links */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 transform scale-x-0 origin-right transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+}
+
+@layer utilities {
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-accent-500;
+  }
+
+  /* Subtle pattern overlay */
+  .pattern-dots {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar for tables */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-slate-100 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+}
